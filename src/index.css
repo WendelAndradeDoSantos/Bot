@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'SF Pro Display', 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Courier New', 'JetBrains Mono', monospace;
+}
+
+:root {
+  --bg-deep: #0D0E12;
+  --bg-surface: #1A1C23;
+  --bg-card: #252833;
+  --text-primary: #E2E4E9;
+  --text-secondary: #9499A1;
+  --accent-green: #00C087;
+  --accent-red: #FF5252;
+  --accent-blue: #3E7BFF;
+  --border-color: #2D313E;
+  
+  /* Mapping for existing components helper */
+  --bg: var(--bg-deep);
+  --surface: var(--bg-surface);
+  --border: var(--border-color);
+  --accent: var(--accent-blue);
+  --success: var(--accent-green);
+  --danger: var(--accent-red);
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.trading-layout {
+  display: grid;
+  grid-template-rows: 80px 1fr 48px;
+  height: 100vh;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr 300px;
+  gap: 20px;
+  padding: 24px;
+  overflow: hidden;
+}
+
+@media (max-width: 1280px) {
+  .main-grid {
+    grid-template-columns: 1fr 300px;
+  }
+  .left-sidebar { display: none; }
+}
+
+.panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.terminal {
+  background: #000;
+  color: #00FF41;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 16px;
+  height: 180px;
+  overflow-y: auto;
+  border-radius: 0 0 12px 12px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
